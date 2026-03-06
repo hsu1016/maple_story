@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>困難拉圖斯 控時模擬器</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1><i class="fa-solid fa-clock"></i> 困難拉圖斯法師控時練習器</h1>
+            <p>在倒數 50 秒結算前，排定最佳決策順序，追求 11:50 的極限增傷！(注意小怪只存在 40 秒)</p>
+        </header>
+
+        <main class="game-board">
+            <!-- Scenario Dashboard -->
+            <section class="panel scenario-panel">
+                <h2>目前情境資訊</h2>
+                <div class="dashboard-grid">
+                    <div class="stat-box time-box">
+                        <span class="label">當前時鐘時間</span>
+                        <span class="value" id="current-time">06:00</span>
+                    </div>
+                    <div class="stat-box hp-box">
+                        <span class="label">拉圖斯血量區間 (自然扣時)</span>
+                        <span class="value" id="boss-hp">89% - 84% (-20m/10s)</span>
+                    </div>
+                    <div class="stat-box timing-box">
+                        <span class="label">時間軸狀態</span>
+                        <span class="value">小怪剛生成 (至下次生成剩餘 50 秒)</span>
+                        <small class="hint">期間會發生 5 次自然扣時</small>
+                    </div>
+                </div>
+
+                <div class="entities-grid">
+                    <div class="entity-box mobs-box">
+                        <h3>場上怪物 <span id="mob-type"></span> <small
+                                style="font-size:0.8rem; color:#888;">(40秒後消失)</small></h3>
+                        <div class="mob-list" id="mob-list">
+                            <!-- JS will populate -->
+                        </div>
+                    </div>
+                    <div class="entity-box orbs-box" id="orbs-container">
+                        <h3>黑球狀態 (限時10秒)</h3>
+                        <div class="orb-list">
+                            <div class="orb-item" id="orb-top"><i class="fa-solid fa-circle"></i> 上 (漏掉-1h)</div>
+                            <div class="orb-item" id="orb-left"><i class="fa-solid fa-circle"></i> 左 (漏掉-2h)</div>
+                            <div class="orb-item" id="orb-right"><i class="fa-solid fa-circle"></i> 右 (漏掉-2h)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Sequence Builder -->
+            <section class="panel action-panel">
+                <h2>決定你的處理順序</h2>
+                <p class="instruction">點選上方的「怪物」或「黑球」來排入動作，或透過下方按鈕等待。</p>
+
+                <!-- Droppable target area and real-time result -->
+                <div class="builder-container">
+                    <div class="player-result-compact panel">
+                        <h3>目前結果</h3>
+                        <div class="final-time" id="player-final-time">--:--</div>
+                        <div class="eval-badge" id="player-eval-badge">--</div>
+                    </div>
+                    <div class="sequence-builder" id="sequence-builder">
+                        <div class="empty-state">點選元素以加入序列...</div>
+                    </div>
+                </div>
+
+                <div class="action-tools" style="margin-bottom: 15px; text-align: center;">
+                    <button id="wait-btn" class="action-btn timing-btn" data-action="wait" data-param="1">
+                        <i class="fa-regular fa-hourglass-half"></i> 等待 1 次自然扣時 (-10秒)
+                    </button>
+                    <button id="resurrect-btn" class="action-btn"
+                        style="background-color: #7b1fa2; border-color: #4a148c; margin-left: 10px;">
+                        <i class="fa-solid fa-cross"></i> 宣告無解 (使用復活術)
+                    </button>
+                </div>
+
+                <div class="submit-actions">
+                    <button id="submit-btn" class="primary-btn"><i class="fa-solid fa-wand-magic-sparkles"></i>
+                        自動補滿等待並結算</button>
+                    <button id="reset-seq-btn" class="secondary-btn"><i class="fa-solid fa-rotate-right"></i>
+                        重設順序</button>
+                    <button id="next-scenario-btn" class="primary-btn"><i class="fa-solid fa-forward-step"></i>
+                        下一題</button>
+                </div>
+            </section>
+
+            <!-- Feedback & Solution Panel -->
+            <section class="panel result-panel hidden" id="result-panel">
+                <h2>解析與最佳解</h2>
+
+                <div class="result-comparison">
+                    <div class="optimal-result">
+                        <h3>系統最佳解 (50秒後)</h3>
+                        <div class="final-time" id="optimal-final-time">--:--</div>
+                        <div class="eval-badge optimal" id="optimal-badge">最佳化達標</div>
+                    </div>
+                </div>
+
+                <div class="calculation-log">
+                    <h3>即時計算紀錄 (你的操作)</h3>
+                    <ul id="optimal-log-list">
+                        <!-- JS will populate -->
+                    </ul>
+                </div>
+
+                <div class="calculation-log hidden" id="system-optimal-log-container">
+                    <h3 style="color: #4caf50;">系統最佳解推演過程</h3>
+                    <ul id="system-optimal-log-list">
+                        <!-- JS will populate -->
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
